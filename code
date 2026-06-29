@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LinkSpark</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 80px; }
+    input, button { padding: 10px; width: 300px; }
+    button { margin-top: 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <h1>🔥 LinkSpark</h1>
+  <p>Shorten your links instantly</p>
+
+  <input id="url" placeholder="Enter long URL" />
+  <br />
+  <button onclick="shorten()">Shorten</button>
+
+  <p id="result"></p>
+
+  <script>
+    async function shorten() {
+      const url = document.getElementById("url").value;
+
+      const res = await fetch("http://localhost:3000/shorten", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url })
+      });
+
+      const data = await res.json();
+      document.getElementById("result").innerText = data.shortUrl;
+    }
+  </script>
+
+</body>
+</html>
